@@ -10,6 +10,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: apk-upload
+      - name: Reassemble and verify APK
+        run: |
+          cat apk.part00 apk.part01 apk.part02 > pebble-health-companion-1.2.26.apk
+          echo "461cf2a5249c74a94462e3a6e42f6b4b  pebble-health-companion-1.2.26.apk" | md5sum -c -
+          ls -la pebble-health-companion-1.2.26.apk
       - name: Upload APK to release
         env:
           GH_TOKEN: ${{ github.token }}
